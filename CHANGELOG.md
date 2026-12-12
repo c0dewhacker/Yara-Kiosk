@@ -7,7 +7,6 @@
 
 * **build:** keep Tauri API on matching 2.12 line ([6758f25](https://github.com/c0dewhacker/Yara-Kiosk/commit/6758f25b26a3ad2bc3836b43b533dc3fe390e90a))
 * **windows:** share installer data directory across users ([6622c7c](https://github.com/c0dewhacker/Yara-Kiosk/commit/6622c7cf086cbe0616ae25f6e1b20b389bf1f9b7))
-* **windows:** share installer data directory across users ([6204503](https://github.com/c0dewhacker/Yara-Kiosk/commit/62045039c0aaa03a288576752efdde304b0eb0fe))
 
 ## [0.6.2](https://github.com/c0dewhacker/Yara-Kiosk/compare/v0.6.1...v0.6.2) (2026-11-26)
 
