@@ -45,14 +45,21 @@ Outputs:
 
 ### Windows installer data directory
 
-The NSIS installer accepts a `dataDirectory` option for managed and silent
-deployments. The selected directory is used for rules, reports, and settings:
+The Windows installer includes a **Data Directory** page. It installs for all
+users and defaults to `C:\ProgramData\YaraKiosk`. The selected directory is
+shared for rules, reports, and settings. Administrator access is required to
+install.
+
+For managed or silent deployments, pass the same setting on the command line:
 
 ```powershell
 .\Yara-Kiosk_VERSION_x64-setup.exe /S /dataDirectory="D:\YaraKioskData"
 ```
 
-The value persists for installed-app launches and upgrades. Passing
+The value persists for every Windows user and across upgrades. The installer
+grants Users write access when it creates a new data directory. If you select
+an existing directory, ensure its permissions allow all intended users to
+read and write it. Passing
 `--data-dir=PATH` directly to `yara-kiosk.exe` overrides the installer setting
 for that launch. Uninstalling with **Delete application data** selected also
 removes the installer setting.

@@ -41,12 +41,9 @@ jobs:
         working-directory: src-tauri
 
   check-rust-windows:
-    name: Rust — cargo check (Windows)
+    name: Windows — installer build
     runs-on: windows-latest
-    # cargo check on Windows compiles the cfg(target_os = "windows") path
-    # in auth.rs and core/watcher.rs that Linux CI skips entirely. Without
-    # this job, Win32 API signature changes (e.g. the windows 0.58 → 0.62
-    # bump) slip through to the release build.
+    # The full build checks Windows Rust code and compiles the NSIS installer.
 
     steps:
       - uses: actions/checkout@v6
@@ -61,9 +58,17 @@ jobs:
         with:
           workspaces: src-tauri -> target
 
-      - name: cargo check
-        run: cargo check
-        working-directory: src-tauri
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npx tauri build --bundles nsis
 
   check-ts:
     name: TypeScript — tsc --noEmit
