@@ -65,6 +65,18 @@ jobs:
         run: cargo check
         working-directory: src-tauri
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Windows installer
+        run: npx tauri build --bundles nsis
+
   check-ts:
     name: TypeScript — tsc --noEmit
     runs-on: ubuntu-latest

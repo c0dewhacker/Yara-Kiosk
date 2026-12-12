@@ -76,7 +76,7 @@ fn installer_data_dir() -> Option<PathBuf> {
     use winreg::RegKey;
     use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
 
-    [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE]
+    [HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER]
         .into_iter()
         .find_map(|root| {
             let key = RegKey::predef(root)
