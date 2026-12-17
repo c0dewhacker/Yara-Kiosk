@@ -21,7 +21,7 @@ serde_json = "1"
 serde_yaml = "0.9"
 tokio = { version = "1", features = ["full"] }
 rayon = "1"
-walkdir = "2"
+walkdir = "3"
 memmap2 = "0.9"
 yara-x = { version = "1.24", features = ["native-code-serialization"] }
 zip = { version = "9", default-features = false, features = ["deflate"] }
